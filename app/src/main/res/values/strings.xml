@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">VIRGO AI</string>
+    <string name="app_tagline">Your World, Your Voice, Your Assistant.</string>
+    <string name="notification_listener_label">VIRGO AI Message Assistant</string>
+    <string name="device_admin_label">VIRGO AI Screen Lock</string>
+    <string name="device_admin_description">Allows VIRGO AI to lock your screen only when you ask.</string>
+    <string name="wake_word_channel_name">VIRGO AI Wake-Word Listening</string>
+    <string name="wake_word_channel_desc">Persistent notification while Hey VIRGO listening is turned on.</string>
+    <string name="wake_word_notif_title">VIRGO AI is listening for \"Hey Virgo\"</string>
+    <string name="wake_word_notif_body">Tap to open VIRGO AI or turn off background listening in Settings.</string>
+</resources>

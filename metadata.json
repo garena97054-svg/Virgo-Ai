@@ -1,0 +1,6 @@
+{
+  "name": "VIRGO AI",
+  "description": "Personal Android AI assistant with voice interaction, smart device automation, message reply assistance, social media helper, AI memory, and futuristic holographic interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

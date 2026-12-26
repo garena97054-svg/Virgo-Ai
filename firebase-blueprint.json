@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and assistant preferences synced for VIRGO AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated user UID." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "ne", "auto"] },
+        "personalityTone": { "type": "string", "enum": ["warm", "concise", "playful", "formal"] },
+        "memoryEnabled": { "type": "boolean", "description": "Whether user approved AI memory." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "personalityTone", "memoryEnabled", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A multi-turn AI conversation session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message within a VIRGO AI conversation session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "inputSource": { "type": "string", "enum": ["text", "voice"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionId", "role", "content", "inputSource", "createdAt"]
+    },
+    "AssistantMemory": {
+      "title": "AssistantMemory",
+      "description": "User-approved memory entry remembered by VIRGO AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["preference", "language", "command", "personal", "general"] },
+        "key": { "type": "string" },
+        "value": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "key", "value", "approved", "createdAt", "updatedAt"]
+    },
+    "AutomationRoutine": {
+      "title": "AutomationRoutine",
+      "description": "Custom automation routine configured by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "triggerType": { "type": "string", "enum": ["voice", "schedule", "manual", "shortcut"] },
+        "triggerValue": { "type": "string" },
+        "actions": { "type": "string", "description": "Bounded list of action identifiers (stored as Firestore list)." },
+        "requiredPermissions": { "type": "string", "description": "Bounded list of permission names (stored as Firestore list)." },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "description", "triggerType", "triggerValue", "actions", "requiredPermissions", "enabled", "createdAt", "updatedAt"]
+    },
+    "AssistantNote": {
+      "title": "AssistantNote",
+      "description": "Voice or text note saved by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "source": { "type": "string", "enum": ["text", "voice"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "source", "createdAt", "updatedAt"]
+    },
+    "AssistantReminder": {
+      "title": "AssistantReminder",
+      "description": "User reminder item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "dueTimeText": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "dueTimeText", "completed", "createdAt", "updatedAt"]
+    },
+    "VoiceCommandLog": {
+      "title": "VoiceCommandLog",
+      "description": "History entry for executed voice or quick commands.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "transcript": { "type": "string" },
+        "intent": { "type": "string" },
+        "actionResult": { "type": "string" },
+        "succeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "transcript", "intent", "actionResult", "succeeded", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User-scoped assistant preferences and profile."
+    },
+    "/users/{userId}/chat_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "User conversation sessions."
+    },
+    "/users/{userId}/chat_sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a user conversation session."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/AssistantMemory" },
+      "description": "User-approved AI memory items."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/AutomationRoutine" },
+      "description": "Custom automation routines."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/AssistantNote" },
+      "description": "Voice and text notes."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/AssistantReminder" },
+      "description": "User reminders."
+    },
+    "/users/{userId}/voice_commands/{commandId}": {
+      "schema": { "$ref": "#/entities/VoiceCommandLog" },
+      "description": "History of voice commands."
+    }
+  }
+}

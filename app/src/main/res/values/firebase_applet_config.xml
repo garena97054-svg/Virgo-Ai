@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-virgoai-697ff785-9d1a-4e98-a290-c60ccf5d2202</string>
+    <string name="recaptcha_site_key" translatable="false">6LfDflEuAAAAADgdU-zPw-SF4utg1_Dc4owGJaLp</string>
+</resources>
